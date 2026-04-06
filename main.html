@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero Waste Cities — Sustainable Solid Waste Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <style>
+    /* Back-to-home button */
+    .back-home-btn {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 2000;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(10, 22, 14, 0.92);
+      border: 1.5px solid rgba(46,204,113,0.35);
+      color: #2ecc71;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+      transition: all 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+      letter-spacing: 0.5px;
+    }
+    .back-home-btn:hover {
+      background: rgba(46,204,113,0.15);
+      border-color: #2ecc71;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(46,204,113,0.25);
+    }
+    .back-home-btn .arrow { font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Back to Home floating button -->
+  <a href="index.html" class="back-home-btn">
+    <span class="arrow">←</span> Home
+  </a>
+
+  <!-- ===================== NAV ===================== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="leaf">🌿</span> ZeroWaste
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#intro">Intro</a></li>
+        <li><a href="#waste-mgmt">Waste</a></li>
+        <li><a href="#zero-waste">Zero Waste</a></li>
+        <li><a href="#stats">Stats</a></li>
+        <li><a href="#interactive">Quiz</a></li>
+        <li><a href="#awareness">Awareness</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+        <li><a href="#references">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="home" class="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape s1"></div>
+      <div class="shape s2"></div>
+      <div class="shape s3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge fade-in">♻️ Sustainable Future</div>
+      <h1 class="hero-title fade-in">Towards<br><span class="accent-text">Zero Waste</span><br>Cities</h1>
+      <p class="hero-sub fade-in">Sustainable Solid Waste Management Practices for a Cleaner, Greener Tomorrow</p>
+      <div class="hero-ctas fade-in">
+        <a href="#intro" class="btn-primary">Explore Now</a>
+        <a href="#interactive" class="btn-outline">Take the Quiz</a>
+      </div>
+      <div class="hero-stats fade-in">
+        <div class="hstat"><span class="hstat-num" data-target="160000">0</span><span>+ tons/day</span><small>India's Daily Waste</small></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><span class="hstat-num" data-target="30">0</span><span>%</span><small>Waste Recycled</small></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><span class="hstat-num" data-target="500">0</span><span> yrs</span><small>Plastic to Decompose</small></div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-dot"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ===================== INTRODUCTION ===================== -->
+  <section id="intro" class="section-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Introduction</span>
+        <h2>The Waste Crisis <em>We Face</em></h2>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-text reveal">
+          <p>Solid waste management is one of the biggest environmental challenges faced by modern cities. Rapid urbanization, population growth, and industrialization have increased the amount of waste generated daily.</p>
+          <p>Improper waste disposal leads to pollution, health problems, and environmental degradation. The concept of <strong>Zero Waste Cities</strong> focuses on reducing waste generation through recycling, composting, reuse, and sustainable waste management practices.</p>
+          <a href="#waste-mgmt" class="btn-primary">Learn About Waste Types →</a>
+        </div>
+        <div class="waste-types-grid reveal">
+          <div class="waste-card wc-green">
+            <div class="wc-icon">🥦</div>
+            <h4>Wet Waste</h4>
+            <p>Food waste, vegetable peels, garden waste</p>
+          </div>
+          <div class="waste-card wc-blue">
+            <div class="wc-icon">📄</div>
+            <h4>Dry Waste</h4>
+            <p>Paper, plastic, glass, metal</p>
+          </div>
+          <div class="waste-card wc-red">
+            <div class="wc-icon">🧴</div>
+            <h4>Plastic Waste</h4>
+            <p>Non-biodegradable waste</p>
+          </div>
+          <div class="waste-card wc-purple">
+            <div class="wc-icon">📱</div>
+            <h4>E-Waste</h4>
+            <p>Electronics, phones, batteries</p>
+          </div>
+          <div class="waste-card wc-orange">
+            <div class="wc-icon">⚠️</div>
+            <h4>Hazardous Waste</h4>
+            <p>Chemicals and medical waste</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WASTE MANAGEMENT PROCESS ===================== -->
+  <section id="waste-mgmt" class="section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag light">Waste Management</span>
+        <h2 style="color:#fff;">The Waste <em>Management</em> Process</h2>
+      </div>
+      <div class="process-flow reveal">
+        <div class="process-step">
+          <div class="ps-icon">🗑️</div>
+          <div class="ps-label">Waste<br>Generation</div>
+          <div class="ps-arrow">→</div>
+        </div>
+        <div class="process-step">
+          <div class="ps-icon">🔀</div>
+          <div class="ps-label">Segregation</div>
+          <div class="ps-arrow">→</div>
+        </div>
+        <div class="process-step">
+          <div class="ps-icon">🚛</div>
+          <div class="ps-label">Collection</div>
+          <div class="ps-arrow">→</div>
+        </div>
+        <div class="process-step">
+          <div class="ps-icon">⚙️</div>
+          <div class="ps-label">Sorting</div>
+          <div class="ps-arrow">→</div>
+        </div>
+        <div class="process-step">
+          <div class="ps-icon">♻️</div>
+          <div class="ps-label">Recycling</div>
+          <div class="ps-arrow">→</div>
+        </div>
+        <div class="process-step">
+          <div class="ps-icon">🌱</div>
+          <div class="ps-label">Composting</div>
+          <div class="ps-arrow">→</div>
+        </div>
+        <div class="process-step">
+          <div class="ps-icon">⚡</div>
+          <div class="ps-label">Waste to<br>Energy</div>
+          <div class="ps-arrow">→</div>
+        </div>
+        <div class="process-step last">
+          <div class="ps-icon">🏔️</div>
+          <div class="ps-label">Landfill<br>(Minimal)</div>
+        </div>
+      </div>
+      <div class="method-cards reveal">
+        <div class="method-card">
+          <div class="mc-num">01</div>
+          <h3>Recycling</h3>
+          <p>Converting waste materials into new products to prevent waste of potentially useful materials and reduce consumption of fresh raw materials.</p>
+        </div>
+        <div class="method-card featured">
+          <div class="mc-num">02</div>
+          <h3>Composting</h3>
+          <p>Biological decomposition of organic matter into nutrient-rich compost, reducing landfill load by up to 50% and enriching soil naturally.</p>
+        </div>
+        <div class="method-card">
+          <div class="mc-num">03</div>
+          <h3>Waste to Energy</h3>
+          <p>Converting non-recyclable waste into usable forms of energy through combustion, gasification, pyrolysis, anaerobic digestion, or landfill gas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ZERO WASTE CITIES ===================== -->
+  <section id="zero-waste" class="section-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Zero Waste Cities</span>
+        <h2>Building <em>Tomorrow's</em> Cities Today</h2>
+      </div>
+      <div class="zwc-intro reveal">
+        <p>A Zero Waste City is a city where most of the waste is reused, recycled, or composted and very little waste goes to landfills. The goal is to reduce environmental pollution and conserve natural resources. Zero waste cities promote sustainable living, recycling industries, composting systems, and waste-to-energy technologies.</p>
+      </div>
+      <div class="benefits-grid reveal">
+        <div class="benefit-card">
+          <span class="bc-icon">🌬️</span>
+          <h4>Reduces Pollution</h4>
+          <p>Cleaner air, water, and soil through responsible disposal</p>
+        </div>
+        <div class="benefit-card">
+          <span class="bc-icon">🪨</span>
+          <h4>Saves Natural Resources</h4>
+          <p>Recycled materials reduce raw resource extraction</p>
+        </div>
+        <div class="benefit-card">
+          <span class="bc-icon">🏔️</span>
+          <h4>Reduces Landfill</h4>
+          <p>Less waste buried in the earth, preserving land</p>
+        </div>
+        <div class="benefit-card">
+          <span class="bc-icon">👷</span>
+          <h4>Creates Jobs</h4>
+          <p>Green recycling industries employ millions</p>
+        </div>
+        <div class="benefit-card">
+          <span class="bc-icon">⚡</span>
+          <h4>Produces Energy</h4>
+          <p>Waste-to-energy plants power homes and businesses</p>
+        </div>
+        <div class="benefit-card">
+          <span class="bc-icon">🏥</span>
+          <h4>Improves Public Health</h4>
+          <p>Cleaner cities mean healthier communities</p>
+        </div>
+        <div class="benefit-card">
+          <span class="bc-icon">🏙️</span>
+          <h4>Sustainable Cities</h4>
+          <p>Liveable, vibrant urban spaces for future generations</p>
+        </div>
+        <div class="benefit-card">
+          <span class="bc-icon">🌡️</span>
+          <h4>Climate Action</h4>
+          <p>Reduces methane emissions from decomposing landfill waste</p>
+        </div>
+      </div>
+      <div class="section-header reveal" style="margin-top:4rem;">
+        <h2>Cities Leading <em>the Way</em></h2>
+      </div>
+      <div class="cities-grid reveal">
+        <div class="city-card">
+          <div class="city-flag">🇯🇵</div>
+          <h4>Kamikatsu, Japan</h4>
+          <p>Achieved near <strong>80% recycling rate</strong> by sorting waste into 45 categories.</p>
+        </div>
+        <div class="city-card">
+          <div class="city-flag">🇸🇬</div>
+          <h4>Singapore</h4>
+          <p>Advanced waste-to-energy plants incinerate ~90% of non-recyclables cleanly.</p>
+        </div>
+        <div class="city-card">
+          <div class="city-flag">🇮🇳</div>
+          <h4>Indore, India</h4>
+          <p>Ranked India's cleanest city 7 consecutive years, processing 1,200 tons/day.</p>
+        </div>
+        <div class="city-card">
+          <div class="city-flag">🇸🇪</div>
+          <h4>Stockholm, Sweden</h4>
+          <p>Less than 1% of household waste ends up in landfills; almost all is recycled or turned into energy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STATISTICS ===================== -->
+  <section id="stats" class="section-green">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag light">Statistics & Data</span>
+        <h2 style="color:#fff;">The Numbers <em>Behind</em> the Crisis</h2>
+      </div>
+      <div class="counter-grid reveal">
+        <div class="counter-card">
+          <div class="cc-icon">🗑️</div>
+          <div class="cc-num"><span class="count-up" data-target="160000">0</span><span>+</span></div>
+          <div class="cc-label">Tons of Solid Waste per Day (India)</div>
+        </div>
+        <div class="counter-card">
+          <div class="cc-icon">♻️</div>
+          <div class="cc-num"><span class="count-up" data-target="30">0</span><span>%</span></div>
+          <div class="cc-label">Waste Currently Recycled</div>
+        </div>
+        <div class="counter-card">
+          <div class="cc-icon">🌊</div>
+          <div class="cc-num"><span class="count-up" data-target="8">0</span><span>M tons</span></div>
+          <div class="cc-label">Plastic Dumped in Oceans Yearly</div>
+        </div>
+        <div class="counter-card">
+          <div class="cc-icon">🌳</div>
+          <div class="cc-num"><span class="count-up" data-target="17">0</span><span> trees</span></div>
+          <div class="cc-label">Saved per Ton of Paper Recycled</div>
+        </div>
+      </div>
+      <div class="progress-section reveal">
+        <h3 style="color:#fff;margin-bottom:2rem;font-family:'Syne',sans-serif;">Waste Composition in Indian Cities</h3>
+        <div class="prog-item">
+          <div class="prog-header"><span>Organic / Food Waste</span><span>56%</span></div>
+          <div class="prog-bar"><div class="prog-fill" data-width="56" style="background:#a8e063;"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-header"><span>Paper & Cardboard</span><span>7%</span></div>
+          <div class="prog-bar"><div class="prog-fill" data-width="7" style="background:#56ab2f;"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-header"><span>Plastic Waste</span><span>9%</span></div>
+          <div class="prog-bar"><div class="prog-fill" data-width="9" style="background:#f7971e;"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-header"><span>Glass & Metal</span><span>5%</span></div>
+          <div class="prog-bar"><div class="prog-fill" data-width="5" style="background:#43c6ac;"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-header"><span>Other Inert Waste</span><span>23%</span></div>
+          <div class="prog-bar"><div class="prog-fill" data-width="23" style="background:#667eea;"></div></div>
+        </div>
+      </div>
+      <div class="chart-wrapper reveal">
+        <h3 style="color:#fff;margin-bottom:1.5rem;font-family:'Syne',sans-serif;">Waste Recycling Rate Comparison (Cities)</h3>
+        <div class="chart-box">
+          <canvas id="wasteChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INTERACTIVE / QUIZ ===================== -->
+  <section id="interactive" class="section-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Interactive</span>
+        <h2>Test Your <em>Knowledge</em></h2>
+      </div>
+      <div class="quiz-wrapper reveal">
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-progress-bar">
+            <div id="quizProgressFill" class="quiz-progress-fill"></div>
+          </div>
+          <div id="quizContent"></div>
+        </div>
+        <div class="calculator-card reveal">
+          <h3>🧮 Waste Calculator</h3>
+          <p>Estimate how much waste you generate per year</p>
+          <div class="calc-form">
+            <label>Daily waste per person (kg)</label>
+            <input type="number" id="dailyWaste" value="0.5" min="0.1" max="10" step="0.1" />
+            <label>Number of people in household</label>
+            <input type="number" id="hhSize" value="4" min="1" max="20" />
+            <button class="btn-primary" onclick="calculateWaste()">Calculate</button>
+          </div>
+          <div id="calcResult" class="calc-result hidden"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AWARENESS ===================== -->
+  <section id="awareness" class="section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag light">Video & Awareness</span>
+        <h2 style="color:#fff;">Spread the <em>Message</em></h2>
+      </div>
+      <div class="awareness-grid">
+        <div class="awareness-video reveal">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube.com/embed/VWvBCEbWFvI"
+              title="Zero Waste Cities - Awareness Video"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p style="color:#aaa;font-size:0.9rem;margin-top:1rem;">Watch: Zero Waste Principles & Sustainable Cities</p>
+        </div>
+        <div class="awareness-tips reveal">
+          <h3 style="color:#fff;">What You Can Do Today</h3>
+          <ul class="tips-list">
+            <li><span class="tip-icon">🛍️</span> Carry reusable bags — say no to single-use plastic</li>
+            <li><span class="tip-icon">🥗</span> Compost kitchen scraps at home</li>
+            <li><span class="tip-icon">📱</span> Donate old electronics instead of discarding</li>
+            <li><span class="tip-icon">💧</span> Use refillable water bottles</li>
+            <li><span class="tip-icon">📦</span> Buy products with minimal packaging</li>
+            <li><span class="tip-icon">🔋</span> Dispose batteries at designated e-waste points</li>
+            <li><span class="tip-icon">📚</span> Educate your community about segregation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONCLUSION ===================== -->
+  <section id="conclusion" class="section-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Conclusion</span>
+        <h2>The Path <em>Forward</em></h2>
+      </div>
+      <div class="conclusion-content reveal">
+        <div class="conclusion-text">
+          <p>The journey to Zero Waste Cities is not an overnight transformation — it requires sustained effort, policy support, public awareness, and technological innovation. Every individual action counts, from segregating waste at home to advocating for better local policies.</p>
+          <p>Governments must invest in waste infrastructure, industry must embrace circular economy principles, and citizens must adopt mindful consumption habits. Together, we can turn the vision of Zero Waste Cities into a global reality.</p>
+          <blockquote>"There is no such thing as 'away.' When we throw anything away it must go somewhere." — Annie Leonard</blockquote>
+        </div>
+        <div class="conclusion-pledges">
+          <h3>The Zero Waste Pledge</h3>
+          <div class="pledge-items">
+            <div class="pledge-item"><span class="pi-num">01</span><p>Segregate my waste into wet, dry, and hazardous</p></div>
+            <div class="pledge-item"><span class="pi-num">02</span><p>Reduce single-use plastic in my daily life</p></div>
+            <div class="pledge-item"><span class="pi-num">03</span><p>Compost organic waste at home</p></div>
+            <div class="pledge-item"><span class="pi-num">04</span><p>Spread awareness in my school, college, and community</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-banner reveal">
+        <h2>Ready to Make a Difference?</h2>
+        <p>Share this website and inspire others to act for a cleaner planet</p>
+        <button class="btn-primary" onclick="shareWebsite()">🌍 Share This Website</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REFERENCES ===================== -->
+  <section id="references" class="section-dark ref-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag light">References</span>
+        <h2 style="color:#fff;">Sources & <em>Further Reading</em></h2>
+      </div>
+      <div class="ref-grid reveal">
+        <div class="ref-card">
+          <div class="ref-num">01</div>
+          <h4>Swachh Bharat Mission</h4>
+          <p>Government of India's flagship programme for achieving Clean India goals.</p>
+          <a href="https://swachhbharatmission.gov.in" target="_blank" class="ref-link">swachhbharatmission.gov.in ↗</a>
+        </div>
+        <div class="ref-card">
+          <div class="ref-num">02</div>
+          <h4>UNEP Waste Management Reports</h4>
+          <p>United Nations Environment Programme global assessments on solid waste.</p>
+          <a href="https://www.unep.org/resources/report/global-waste-management-outlook" target="_blank" class="ref-link">unep.org ↗</a>
+        </div>
+        <div class="ref-card">
+          <div class="ref-num">03</div>
+          <h4>Municipal Solid Waste Management — CPCB</h4>
+          <p>Central Pollution Control Board guidelines and statistics for India.</p>
+          <a href="https://cpcb.nic.in" target="_blank" class="ref-link">cpcb.nic.in ↗</a>
+        </div>
+        <div class="ref-card">
+          <div class="ref-num">04</div>
+          <h4>Zero Waste International Alliance</h4>
+          <p>Global network promoting zero waste strategies and principles.</p>
+          <a href="https://zwia.org" target="_blank" class="ref-link">zwia.org ↗</a>
+        </div>
+        <div class="ref-card">
+          <div class="ref-num">05</div>
+          <h4>World Bank — What a Waste 2.0</h4>
+          <p>Comprehensive global database on solid waste management.</p>
+          <a href="https://datatopics.worldbank.org/what-a-waste/" target="_blank" class="ref-link">worldbank.org ↗</a>
+        </div>
+        <div class="ref-card">
+          <div class="ref-num">06</div>
+          <h4>Ministry of Environment, Forest & Climate Change</h4>
+          <p>Solid Waste Management Rules, 2016 — Government of India.</p>
+          <a href="https://moef.gov.in" target="_blank" class="ref-link">moef.gov.in ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="leaf">🌿</span> ZeroWaste Cities
+        <p>Sustainable Solid Waste Management Practices</p>
+      </div>
+      <div class="footer-meta">
+        <p><strong>Subject:</strong> CHE 110 · Environmental Studies</p>
+        <p><strong>Developed by:</strong> Ashish Kumar, Pratik Singh, Nikhil Suppahiya</p>
+        <p><strong>University:</strong> Lovely Professional University</p>
+        <p><strong>Theme:</strong> SDG 11 — Sustainable Cities &amp; Communities</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#intro">Introduction</a>
+        <a href="#stats">Statistics</a>
+        <a href="#interactive">Interactive</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Zero Waste Cities · CHE 110 Project · Lovely Professional University</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

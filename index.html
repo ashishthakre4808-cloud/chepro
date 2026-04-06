@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero Waste Cities — Project Entry</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green:      #2ecc71;
+      --dark-green: #27ae60;
+      --deep-green: #1a6b3a;
+      --dark:       #080f09;
+      --accent:     #a8e063;
+      --warn:       #f7971e;
+      --radius:     16px;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--dark);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* ── BG canvas ── */
+    #bgCanvas {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
+
+    /* ── LAYOUT ── */
+    .page {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    /* ── LEFT PANEL ── */
+    .left-panel {
+      padding: 56px 56px 56px 64px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-right: 1px solid rgba(46,204,113,0.12);
+      background: rgba(8,15,9,0.6);
+      backdrop-filter: blur(6px);
+    }
+
+    /* top badge row */
+    .badge-row {
+      display: flex; align-items: center; gap: 12px;
+      opacity: 0; transform: translateY(-20px);
+      animation: fadeDown 0.7s 0.2s ease forwards;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent);
+      background: rgba(168,224,99,0.1);
+      border: 1px solid rgba(168,224,99,0.25);
+      padding: 5px 14px; border-radius: 50px;
+    }
+    .badge-div { width: 32px; height: 1px; background: rgba(168,224,99,0.3); }
+
+    /* main heading area */
+    .heading-block {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      padding: 32px 0;
+    }
+    .proj-eyebrow {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 3px;
+      text-transform: uppercase; color: rgba(255,255,255,0.35);
+      margin-bottom: 20px;
+      opacity: 0; animation: fadeUp 0.7s 0.35s ease forwards;
+    }
+    .proj-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 3.8vw, 3.4rem);
+      font-weight: 800; line-height: 1.1; letter-spacing: -1.5px;
+      margin-bottom: 28px;
+      opacity: 0; animation: fadeUp 0.7s 0.5s ease forwards;
+    }
+    .proj-title .line-green {
+      background: linear-gradient(90deg, #2ecc71, #a8e063);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .proj-intro {
+      font-size: 0.98rem; color: rgba(255,255,255,0.55);
+      max-width: 440px; line-height: 1.8; margin-bottom: 36px;
+      border-left: 3px solid rgba(46,204,113,0.4);
+      padding-left: 18px;
+      opacity: 0; animation: fadeUp 0.7s 0.65s ease forwards;
+    }
+
+    /* objective pills */
+    .objectives {
+      display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px;
+      opacity: 0; animation: fadeUp 0.7s 0.8s ease forwards;
+    }
+    .obj-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px; padding: 12px 16px;
+      font-size: 0.88rem; color: rgba(255,255,255,0.65);
+      transition: all 0.35s ease;
+    }
+    .obj-item:hover { background: rgba(46,204,113,0.07); border-color: rgba(46,204,113,0.25); }
+    .obj-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--dark-green));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+
+    /* Enter button */
+    .enter-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: #fff; font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 1rem; padding: 16px 40px; border-radius: 50px;
+      border: none; cursor: pointer; text-decoration: none;
+      box-shadow: 0 6px 32px rgba(46,204,113,0.4);
+      transition: all 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+      position: relative; overflow: hidden;
+      opacity: 0; animation: fadeUp 0.7s 0.95s ease forwards;
+      align-self: flex-start;
+    }
+    .enter-btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+      opacity: 0; transition: opacity 0.35s;
+    }
+    .enter-btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 14px 48px rgba(46,204,113,0.55); }
+    .enter-btn:hover::before { opacity: 1; }
+    .enter-arrow {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+    .enter-btn:hover .enter-arrow { transform: translateX(4px); }
+
+    /* meta block at bottom */
+    .meta-block {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 28px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+      opacity: 0; animation: fadeUp 0.7s 1.1s ease forwards;
+    }
+    .meta-item {}
+    .meta-label {
+      font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.3); margin-bottom: 4px;
+    }
+    .meta-value {
+      font-family: 'Syne', sans-serif; font-size: 0.88rem;
+      font-weight: 600; color: rgba(255,255,255,0.8);
+    }
+    .meta-value.green { color: var(--accent); }
+
+    /* ── RIGHT PANEL ── */
+    .right-panel {
+      display: flex; flex-direction: column;
+      background: rgba(8,15,9,0.35);
+      overflow: hidden;
+    }
+
+    /* image area */
+    .img-area {
+      flex: 1; position: relative; overflow: hidden;
+      min-height: 400px;
+    }
+    .img-area img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.55) saturate(1.1);
+      transition: transform 8s ease;
+    }
+    .img-area:hover img { transform: scale(1.04); }
+
+    /* overlay caption */
+    .img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,15,9,0.85) 0%, transparent 55%);
+      display: flex; align-items: flex-end; padding: 32px;
+    }
+    .img-caption {
+      font-size: 0.8rem; color: rgba(255,255,255,0.55);
+      font-style: italic;
+    }
+
+    /* right info cards */
+    .right-cards {
+      padding: 28px 32px 36px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    .rcard {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 18px 16px; text-align: center;
+      transition: all 0.35s ease;
+    }
+    .rcard:hover { background: rgba(46,204,113,0.08); border-color: rgba(46,204,113,0.25); transform: translateY(-3px); }
+    .rcard-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .rcard-num {
+      font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
+      color: var(--accent); display: block;
+    }
+    .rcard-label { font-size: 0.72rem; color: rgba(255,255,255,0.45); margin-top: 3px; }
+
+    /* SDG tag */
+    .sdg-tag {
+      position: absolute; top: 24px; right: 24px;
+      background: rgba(247,151,30,0.15); border: 1px solid rgba(247,151,30,0.35);
+      color: var(--warn); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 50px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .page { grid-template-columns: 1fr; }
+      .left-panel { padding: 40px 28px; border-right: none; border-bottom: 1px solid rgba(46,204,113,0.1); }
+      .right-panel { min-height: 420px; }
+      .meta-block { grid-template-columns: 1fr 1fr; }
+      .right-cards { grid-template-columns: 1fr 1fr 1fr; padding: 20px; }
+    }
+    @media (max-width: 540px) {
+      .left-panel { padding: 28px 20px; }
+      .proj-title { font-size: 1.9rem; }
+      .meta-block { grid-template-columns: 1fr; }
+      .right-cards { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated background -->
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="page">
+
+    <!-- ══════════════ LEFT PANEL ══════════════ -->
+    <div class="left-panel">
+
+      <div class="badge-row">
+        <span class="badge">CHE 110</span>
+        <span class="badge-div"></span>
+        <span class="badge">Environmental Studies</span>
+      </div>
+
+      <div class="heading-block">
+        <p class="proj-eyebrow">Project Presentation · 2025</p>
+        <h1 class="proj-title">
+          Towards<br>
+          <span class="line-green">Zero Waste</span><br>
+          Cities
+          <span style="font-size:0.4em;vertical-align:super;color:rgba(255,255,255,0.3);-webkit-text-fill-color:rgba(255,255,255,0.3);background:none;">™</span>
+        </h1>
+        <p class="proj-intro">
+          Solid waste is one of the most pressing environmental challenges of modern urbanization. This project explores how cities worldwide are adopting sustainable waste management practices — from composting and recycling to zero-landfill goals — to build cleaner, healthier communities for future generations.
+        </p>
+
+        <div class="objectives">
+          <p style="font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:4px;">Project Objectives</p>
+          <div class="obj-item"><span class="obj-dot">01</span> Understand the types and impact of urban solid waste generation</div>
+          <div class="obj-item"><span class="obj-dot">02</span> Study global best practices in zero waste city planning</div>
+          <div class="obj-item"><span class="obj-dot">03</span> Analyse India's recycling challenges and opportunities</div>
+          <div class="obj-item"><span class="obj-dot">04</span> Encourage individual and community-level sustainable action</div>
+        </div>
+
+        <a href="main.html" class="enter-btn">
+          Enter Project <span class="enter-arrow">→</span>
+        </a>
+      </div>
+
+      <div class="meta-block">
+        <div class="meta-item">
+          <div class="meta-label">Developed By</div>
+          <div class="meta-value">Ashish Kumar</div>
+          <div class="meta-value">Pratik Singh</div>
+          <div class="meta-value">Nikhil Suppahiya</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Subject</div>
+          <div class="meta-value green">CHE 110</div>
+          <div style="height:10px;"></div>
+          <div class="meta-label">University</div>
+          <div class="meta-value">Lovely Professional</div>
+          <div class="meta-value">University</div>
+        </div>
+      </div>
+
+    </div><!-- /left-panel -->
+
+    <!-- ══════════════ RIGHT PANEL ══════════════ -->
+    <div class="right-panel">
+
+      <div class="img-area">
+        <img
+          src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=900&q=80&auto=format&fit=crop"
+          alt="Waste management and recycling"
+          onerror="this.src='https://images.unsplash.com/photo-1604187351574-c75ca79f5807?w=900&q=80&auto=format&fit=crop'"
+        />
+        <div class="img-overlay">
+          <p class="img-caption">Sustainable waste management — the foundation of zero waste cities</p>
+        </div>
+        <span class="sdg-tag">SDG 11 · Sustainable Cities</span>
+      </div>
+
+      <div class="right-cards">
+        <div class="rcard">
+          <div class="rcard-icon">🗑️</div>
+          <span class="rcard-num">160K</span>
+          <div class="rcard-label">Tons waste/day India</div>
+        </div>
+        <div class="rcard">
+          <div class="rcard-icon">♻️</div>
+          <span class="rcard-num">30%</span>
+          <div class="rcard-label">Recycling rate India</div>
+        </div>
+        <div class="rcard">
+          <div class="rcard-icon">🌍</div>
+          <span class="rcard-num">99%</span>
+          <div class="rcard-label">Stockholm recycled</div>
+        </div>
+      </div>
+
+    </div><!-- /right-panel -->
+
+  </div><!-- /page -->
+
+  <script>
+    // Animated particle background
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let W, H;
+
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    class Particle {
+      constructor() { this.reset(true); }
+      reset(init) {
+        this.x = Math.random() * W;
+        this.y = init ? Math.random() * H : H + 10;
+        this.r = Math.random() * 1.8 + 0.4;
+        this.speed = Math.random() * 0.4 + 0.15;
+        this.opacity = Math.random() * 0.35 + 0.08;
+        this.drift = (Math.random() - 0.5) * 0.3;
+      }
+      update() {
+        this.y -= this.speed;
+        this.x += this.drift;
+        if (this.y < -10) this.reset(false);
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(46,204,113,${this.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 110; i++) particles.push(new Particle());
+
+    // Large glowing blobs
+    const blobs = [
+      { x: 0.75, y: 0.2, r: 340, c: '46,204,113', o: 0.06 },
+      { x: 0.15, y: 0.75, r: 260, c: '86,171,47',  o: 0.05 },
+      { x: 0.85, y: 0.85, r: 200, c: '168,224,99', o: 0.04 },
+    ];
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      // blobs
+      blobs.forEach(b => {
+        const grd = ctx.createRadialGradient(b.x*W, b.y*H, 0, b.x*W, b.y*H, b.r);
+        grd.addColorStop(0, `rgba(${b.c},${b.o})`);
+        grd.addColorStop(1, `rgba(${b.c},0)`);
+        ctx.fillStyle = grd;
+        ctx.fillRect(0, 0, W, H);
+      });
+
+      // particles
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
